@@ -31,6 +31,36 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 
+<!-- EXPLAINER VIDEO -->
+<div class="explainer" style="border-bottom: 1px solid var(--border);">
+  <div class="section explainer-section">
+    <div class="section-header explainer-header reveal">
+      <h2 class="section-title">See how <em>it works</em></h2>
+      <span class="section-num">60 sec</span>
+    </div>
+    <div class="explainer-frame reveal">
+      <video
+        id="explainer-video"
+        class="explainer-video"
+        controls
+        preload="none"
+        playsinline
+        poster="/video/DataForge_Explainer_poster.jpg"
+        width="1920"
+        height="1080"
+        aria-label="DataForge ICT explainer video, 60 seconds"
+      >
+        <source src="/video/DataForge_Explainer.mp4" type="video/mp4" />
+      </video>
+      <button type="button" id="explainer-play" class="explainer-play" aria-label="Play explainer video" hidden>
+        <span class="explainer-play-disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-item"><span class="trust-dot"></span>Wichita, KS Based</div>
@@ -258,6 +288,35 @@ import Layout from '../layouts/Layout.astro';
   .hero-sub { font-size: 17px; line-height: 1.7; color: var(--muted); margin-bottom: 44px; }
   .hero-sub strong { color: var(--text); font-weight: 500; }
   .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  /* Explainer video: full content-column width, 16:9, card-style border and radius. */
+  .explainer-section { padding-top: 80px; padding-bottom: 80px; }
+  .explainer-header { margin-bottom: 32px; }
+  .explainer-frame { position: relative; }
+  .explainer-video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 0;
+  }
+  /* Full-frame button so a click anywhere on the poster starts playback; the disc is the visible part. */
+  .explainer-play {
+    position: absolute; inset: 0; display: block;
+    background: transparent; border: 0; padding: 0; cursor: pointer;
+  }
+  .explainer-play[hidden] { display: none; }
+  /* Centered horizontally, centered at 72% of the frame height so it clears the poster headline. */
+  .explainer-play-disc {
+    position: absolute; left: 50%; top: 72%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--accent); color: var(--bg);
+    box-shadow: 0 6px 28px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .explainer-play-disc svg { width: 40%; height: 40%; margin-left: 5%; }
+  .explainer-play:hover .explainer-play-disc,
+  .explainer-play:active .explainer-play-disc,
+  .explainer-play:focus-visible .explainer-play-disc { transform: translate(-50%, -50%) scale(1.08); background: var(--accent2); }
+  .explainer-play:focus-visible { outline: 2px solid var(--accent2); outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .explainer-play-disc { transition: none; } }
   .services-grid--2col { grid-template-columns: repeat(2, 1fr); }
   /* "What I Do": a compact four-item row, art above a short name, one line of copy, and a link to Services. */
   .services-grid--row { grid-template-columns: repeat(4, 1fr); }
@@ -313,6 +372,8 @@ import Layout from '../layouts/Layout.astro';
         linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 80%, var(--bg) 100%);
     }
     .hero-inner { padding: 40px 24px; }
+    .explainer-section { padding-top: 56px; padding-bottom: 56px; }
+    .explainer-header { margin-bottom: 24px; }
     .services-grid--2col { grid-template-columns: 1fr; }
     .services-grid--row { grid-template-columns: repeat(2, 1fr); }
     /* Tablet: two columns so short cards don't stretch into wide empty bars. */
@@ -322,6 +383,7 @@ import Layout from '../layouts/Layout.astro';
   }
   @media (max-width: 640px) {
     .cta-backdrop, .hero-photo, .hero-photo-fade { display: none; }
+    .explainer-play-disc { width: 56px; height: 56px; }
     .services-grid--row { grid-template-columns: 1fr; }
     .service-card--row {
       display: grid; grid-template-columns: 88px 1fr; column-gap: 18px; align-items: start; padding: 24px;
@@ -336,6 +398,27 @@ import Layout from '../layouts/Layout.astro';
     .service-card--tool .service-num { top: 26px; right: 22px; }
   }
 </style>
+
+<script>
+  // Explainer video: the big play button starts playback and then stays hidden.
+  (function () {
+    const video = document.getElementById('explainer-video');
+    const btn = document.getElementById('explainer-play');
+    if (!(video instanceof HTMLVideoElement) || !btn) return;
+    // Without JS the video keeps its native controls and the button stays hidden.
+    // With JS, controls stay off until playback starts so they don't darken the poster,
+    // and the button is revealed.
+    video.controls = false;
+    btn.hidden = !video.paused || video.currentTime > 0;
+    // Any start of playback hides the button for good and turns the controls on.
+    video.addEventListener('play', () => { video.controls = true; btn.hidden = true; });
+    btn.addEventListener('click', () => {
+      btn.hidden = true;
+      video.play().catch(() => { btn.hidden = false; });
+      video.focus();
+    });
+  })();
+</script>
 
 <script>
   // Animated node network — drifting points behind the hero copy, connected
