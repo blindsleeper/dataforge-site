@@ -130,13 +130,25 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="section-title">Selected<br><em>Work</em></h2>
     </div>
     <div class="section-rule"></div>
-    <div class="services-grid">
-      <div class="service-card reveal">
+    <div class="services-grid services-grid--work">
+      <div class="service-card service-card--featured reveal">
         <span class="service-num">01</span>
-        <div class="service-name">Adams Jones Law Firm, P.A.</div>
-        <div class="service-desc">Webflow Redesign &amp; CMS Buildout for Adams Jones Law Firm, P.A. — a full site rebuild with a structured CMS, a mobile-first layout, and zero developer dependency going forward.</div>
-        <div class="service-tags"><span class="tag">Webflow</span><span class="tag">CMS</span><span class="tag">Web Design</span></div>
-        <a href="/portfolio/" class="service-arrow" style="text-decoration:none;" aria-label="View the Adams Jones Law Firm project on Portfolio">↗</a>
+        <div class="featured-copy">
+          <div class="service-name">Adams Jones Law Firm, P.A.</div>
+          <div class="service-desc">Webflow Redesign &amp; CMS Buildout for Adams Jones Law Firm, P.A. — a full site rebuild with a structured CMS, a mobile-first layout, and zero developer dependency going forward.</div>
+          <div class="service-tags"><span class="tag">Webflow</span><span class="tag">CMS</span><span class="tag">Web Design</span></div>
+          <a href="/portfolio/" class="service-arrow" style="text-decoration:none;" aria-label="View the Adams Jones Law Firm project on Portfolio">↗</a>
+        </div>
+        <!-- Desktop view with the phone view overlapping its lower corner: live-site screenshots in simple CSS frames -->
+        <div class="aj-preview">
+          <div class="aj-browser">
+            <div class="aj-bar"><span></span><span></span><span></span></div>
+            <img class="aj-shot" src="/images/portfolio/adams-jones-home-desktop.webp" alt="adamsjones.com homepage on desktop" width="1440" height="900" loading="lazy" decoding="async" />
+          </div>
+          <div class="aj-phone">
+            <img class="aj-phone-shot" src="/images/portfolio/adams-jones-home-phone.webp" alt="adamsjones.com homepage on a phone" width="390" height="844" loading="lazy" decoding="async" />
+          </div>
+        </div>
       </div>
       <div class="service-card reveal">
         <span class="service-num">02</span>
@@ -232,6 +244,22 @@ import Layout from '../layouts/Layout.astro';
     </div>
     <div style="margin-top:32px;text-align:right;">
       <a href="/tools/" class="btn-ghost">View All Tools →</a>
+    </div>
+  </div>
+</div>
+
+<!-- MEET BRIAN -->
+<div style="border-bottom: 1px solid var(--border);">
+  <div class="section meet-section">
+    <div class="meet-card reveal">
+      <img class="meet-photo" src="/images/about-headshot.jpg" alt="Brian Lee, principal of DataForge ICT" width="720" height="900" loading="lazy" decoding="async" />
+      <div class="meet-body">
+        <div class="meet-eyebrow">// Meet Brian</div>
+        <div class="meet-name">Brian Lee</div>
+        <div class="meet-role">Principal, DataForge ICT</div>
+        <p class="meet-intro">I'm Brian. I run DataForge, a boutique web development and systems consultancy in Wichita, Kansas. I work diagnostic first — find the inefficiency, build the solution, make it stick — so clients leave with infrastructure they own completely.</p>
+        <a href="/about/" class="btn-ghost">More about me →</a>
+      </div>
     </div>
   </div>
 </div>
@@ -334,36 +362,84 @@ import Layout from '../layouts/Layout.astro';
   /* "How I Work" steps only carry a number + one line of copy, not a
      name/tags/arrow — the default .service-card padding was sized for
      the fuller content, so short text sat stranded in a tall box. */
+  .services-grid--steps { grid-template-columns: repeat(2, 1fr); }
   .service-card--compact {
-    padding: 28px 28px 30px;
+    padding: 24px 28px;
     display: flex;
-    flex-direction: column;
-    gap: 14px;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 20px;
   }
   .service-card--compact .service-num {
     position: static;
+    flex-shrink: 0;
     font-size: 13px;
     letter-spacing: 0.14em;
     color: var(--accent);
   }
   .service-card--compact .service-desc {
     margin-bottom: 0;
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 18px;
+    line-height: 1.5;
     color: var(--text);
   }
 
   /* "Tools I've Built": bigger copy, tighter padding, arrow pinned to the bottom. */
   .service-card--tool {
-    padding: 32px 30px;
+    padding: 28px 28px 26px;
     display: flex;
     flex-direction: column;
   }
-  .service-card--tool .service-num { top: 32px; right: 30px; font-size: 12px; }
-  .service-card--tool .service-name { font-size: 28px; padding-right: 36px; margin-bottom: 14px; }
-  .service-card--tool .service-desc { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
-  .service-card--tool .service-tags { margin-bottom: 20px; }
+  .service-card--tool .service-num { top: 28px; right: 28px; font-size: 12px; }
+  .service-card--tool .service-name { font-size: 28px; padding-right: 36px; margin-bottom: 12px; }
+  .service-card--tool .service-desc { font-size: 17px; line-height: 1.55; margin-bottom: 18px; }
+  .service-card--tool .service-tags { margin-bottom: 18px; }
   .service-card--tool .service-arrow { margin-top: auto; align-self: flex-start; }
+
+  /* "Selected Work": two columns, with Adams Jones as a full-width featured card. */
+  .services-grid--work { grid-template-columns: repeat(2, 1fr); }
+  .service-card--featured {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center;
+    padding: 40px 44px;
+  }
+  .service-card--featured .service-num { top: 24px; right: 28px; }
+  .featured-copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .featured-copy .service-desc { font-size: 16px; }
+  .aj-preview { position: relative; padding-bottom: 48px; }
+  .aj-browser {
+    background: var(--bg4); border: 1px solid var(--border2); overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+  .aj-bar {
+    display: flex; gap: 5px; align-items: center; padding: 10px 14px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .aj-bar span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted2); display: block; }
+  .aj-shot { display: block; width: 100%; height: auto; }
+  /* Phone overlaps the browser frame's lower-right corner. */
+  .aj-phone {
+    position: absolute; right: -14px; bottom: 0; width: 24%;
+    background: var(--bg); border: 2px solid var(--border2); border-radius: 14px;
+    padding: 4px; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  }
+  .aj-phone-shot { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+  /* "Meet Brian": headshot beside a short intro; stacks on phones. */
+  .meet-section { padding-top: 80px; padding-bottom: 80px; }
+  .meet-card {
+    display: flex; align-items: center; gap: 48px;
+    background: var(--bg2); border: 1px solid var(--border); padding: 40px 44px;
+  }
+  .meet-photo {
+    flex-shrink: 0; width: 200px; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border: 1px solid var(--border2); display: block;
+  }
+  .meet-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .meet-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .meet-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text); }
+  .meet-role { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin: 8px 0 18px; }
+  .meet-intro { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 62ch; margin-bottom: 24px; }
 
   @media (max-width: 900px) {
     .hero-photo-fade {
@@ -380,6 +456,12 @@ import Layout from '../layouts/Layout.astro';
     .services-grid--steps { grid-template-columns: repeat(2, 1fr); }
     .services-grid--tools { grid-template-columns: repeat(2, 1fr); }
     .services-grid--tools .service-card--tool:last-child { grid-column: 1 / -1; }
+    .services-grid--work { grid-template-columns: 1fr; }
+    .service-card--featured { grid-template-columns: 1fr; gap: 32px; padding: 32px 28px; }
+    .aj-preview { max-width: 560px; width: 100%; margin: 0 auto; }
+    .meet-section { padding-top: 56px; padding-bottom: 56px; }
+    .meet-card { gap: 32px; padding: 32px 28px; }
+    .meet-photo { width: 160px; }
   }
   @media (max-width: 640px) {
     .cta-backdrop, .hero-photo, .hero-photo-fade { display: none; }
@@ -391,11 +473,17 @@ import Layout from '../layouts/Layout.astro';
     .service-card--row .row-art { grid-row: 1 / span 3; width: 88px; height: 88px; margin: 0; }
     .service-card--row .service-desc { margin-bottom: 10px; }
     .services-grid--steps, .services-grid--tools { grid-template-columns: 1fr; }
-    .service-card--compact { padding: 22px 22px 24px; gap: 10px; }
-    .service-card--compact .service-desc { font-size: 16px; }
-    .service-card--tool { padding: 26px 22px; }
+    .service-card--compact { padding: 20px 22px; gap: 16px; }
+    .service-card--compact .service-desc { font-size: 17px; }
+    .service-card--tool { padding: 24px 22px 22px; }
     .service-card--tool .service-name { font-size: 26px; }
-    .service-card--tool .service-num { top: 26px; right: 22px; }
+    .service-card--tool .service-num { top: 24px; right: 22px; }
+    .service-card--tool .service-desc { font-size: 16px; }
+    .service-card--featured { padding: 24px 20px; }
+    .service-card--featured .service-num { top: 16px; right: 20px; }
+    .aj-phone { right: -6px; width: 26%; }
+    .meet-card { flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 22px; }
+    .meet-name { font-size: 36px; }
   }
 </style>
 
